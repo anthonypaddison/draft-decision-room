@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="An offline coaching workspace for evidence-backed series draft decisions.">
+  <title>Draft Decision Room</title>
+  <link rel="stylesheet" href="room.css">
+  <script type="module" src="room.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Draft Decision Room</span></div>
+    <span class="dataset"><b></b> Synthetic practice series</span>
+  </header>
+  <main>
+    <section class="match">
+      <div>
+        <div class="overline">SERIES PREP <span></span> BEST OF THREE</div>
+        <div class="series-choice"><label for="scenario">Practice matchup</label><select id="scenario" aria-describedby="switch-note"></select><span id="switch-note" class="switch-note">Switching matchups discards unsaved changes. The selected matchup reopens at its last saved handoff or defaults.</span></div>
+        <h1 id="match-title">Rook vs. Meridian</h1>
+        <p>Rehearse the Game 2 call and leave the team a plan it can execute.</p>
+      </div>
+      <div class="score"><div><small id="home-name">ROOK</small><strong id="home-score">1</strong></div><span>:</span><div><small id="opponent-name">MERIDIAN</small><strong id="opponent-score">0</strong></div></div>
+    </section>
+    <div class="workspace">
+      <section class="panel draft" aria-labelledby="draft-title">
+        <div class="heading"><h2 id="draft-title">Series board</h2><span class="tag">GAME 2</span></div>
+        <p>Full Fearless practice. Either side’s Game 1 picks are unavailable in Game 2.</p>
+        <details><summary>Game 1 picks</summary><div id="prior"></div></details>
+        <label for="response" id="response-label">Meridian opens with</label>
+        <select id="response"></select>
+        <label for="first-ban">Optional Game 2 ban</label>
+        <select id="first-ban"></select>
+        <div id="locks" class="locks"></div>
+      </section>
+      <section class="panel evidence" aria-labelledby="evidence-title">
+        <div class="heading"><h2 id="evidence-title">Opponent read</h2><span class="tag">SCOUTING</span></div>
+        <p id="evidence-intro">Meridian contests first dragon by 8:00 when playing red side.</p>
+        <fieldset><legend>Evidence window</legend><label><input type="radio" name="patch" value="all" checked><span>All patches</span></label><label><input type="radio" name="patch" value="current"><span>Current patch</span></label></fieldset>
+        <div id="evidence-score"></div>
+        <details><summary>Match evidence and limits</summary><div id="rows"></div></details>
+      </section>
+      <section class="panel call" aria-labelledby="call-title">
+        <div class="heading"><h2 id="call-title">Draft call</h2><span class="tag mint">LIVE REHEARSAL</span></div>
+        <div class="overline recommendation-label">RECOMMENDATION</div>
+        <div id="decision" aria-live="polite"></div>
+        <label for="choice">Coach’s selection</label>
+        <select id="choice" aria-describedby="choice-status">
+          <option value="">Use recommendation</option>
+          <option value="river">Contest first dragon</option>
+          <option value="trade">Trade top tempo</option>
+        </select>
+        <p id="choice-status" role="status"></p>
+        <div class="notes">
+          <label for="note">Coach’s note or dissent <small>Required for an override</small></label>
+          <textarea id="note" rows="2" maxlength="300" placeholder="What should the team double-check before locking?"></textarea>
+        </div>
+        <button type="button" class="primary" id="save">Save handoff</button>
+        <span id="status" role="status"></span>
+        <div id="plans" class="plans"></div>
+      </section>
+      <section class="panel ledger" aria-labelledby="ledger-title">
+        <div class="heading"><h2 id="ledger-title">Handoff log</h2><button type="button" id="export" class="text-button" disabled>Export latest</button></div>
+        <div id="history"></div>
+      </section>
+    </div>
+    <footer>Synthetic data v1 · Fictional teams, picks and match events · Local browser storage
+      <p>Draft Decision Room isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    </footer>
+  </main>
+</body>
+</html>
